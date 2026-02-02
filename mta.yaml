@@ -1,64 +1,108 @@
 _schema-version: 3.3.0
 ID: po-alerts-cap
+description: A simple CAP project.
 version: 1.0.0
-description: "A simple CAP project."
+modules:
+- name: po-alerts-cap-srv
+  type: nodejs
+  path: gen/srv
+  requires:
+  - name: po-alerts-cap-messaging
+  - name: po-alerts-cap-auth
+  - name: po-alerts-cap-db
+  provides:
+  - name: srv-api
+    properties:
+      srv-url: ${default-url}
+  parameters:
+    buildpack: nodejs_buildpack
+    instances: 1
+  build-parameters:
+    builder: npm-ci
+- name: po-alerts-cap-db-deployer
+  type: hdb
+  path: gen/db
+  requires:
+  - name: po-alerts-cap-db
+  parameters:
+    buildpack: nodejs_buildpack
+- name: po-alerts-cap-app-content
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: po-alerts-cap-repo-host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - purchaserequisitioneventapp.zip
+      name: purchaserequisitioneventapp
+      target-path: resources/
+- name: purchaserequisitioneventapp
+  type: html5
+  path: app/purchase_requisition_event_app
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+resources:
+- name: po-alerts-cap-messaging
+  type: org.cloudfoundry.existing-service
+  parameters:
+    service-name: po_froms/4
+- name: po-alerts-cap-auth
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      oauth2-configuration:
+        credential-types:
+        - binding-secret
+        - x509
+      tenant-mode: dedicated
+      xsappname: po-alerts-cap
+    path: ./xs-security.json
+    service: xsuaa
+    service-plan: application
+- name: po-alerts-cap-db
+  type: com.sap.xs.hdi-container
+  parameters:
+    service: hana
+    service-plan: hdi-shared
+- name: po-alerts-cap-repo-host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: po-alerts-cap-html5-service
+    service-plan: app-host
+- name: po-alerts-cap-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: false
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: po-alerts-cap-destination-service
+    service-plan: lite
 parameters:
+  deploy_mode: html5-repo
   enable-parallel-deployments: true
 build-parameters:
   before-all:
-    - builder: custom
-      commands:
-        - npm ci
-        - npx cds build --production
-
-modules:
-  - name: po-alerts-cap-srv
-    type: nodejs
-    path: gen/srv
-    parameters:
-      instances: 1
-      buildpack: nodejs_buildpack
-    build-parameters:
-      builder: npm-ci
-    provides:
-      - name: srv-api
-        properties:
-          srv-url: ${default-url}
-    requires:
-      - name: po-alerts-cap-messaging
-      - name: po-alerts-cap-auth
-      - name: po-alerts-cap-db
-
-  - name: po-alerts-cap-db-deployer
-    type: hdb
-    path: gen/db
-    parameters:
-      buildpack: nodejs_buildpack
-    requires:
-      - name: po-alerts-cap-db
-
-resources:
-  - name: po-alerts-cap-messaging
-    type: org.cloudfoundry.existing-service
-    parameters:
-      service-name: "po_froms/4"
-
-  - name: po-alerts-cap-auth
-    type: org.cloudfoundry.managed-service
-    parameters:
-      service: xsuaa
-      service-plan: application
-      path: ./xs-security.json
-      config:
-        xsappname: po-alerts-cap
-        tenant-mode: dedicated
-        oauth2-configuration:
-          credential-types:
-            - "binding-secret"
-            - "x509"
-
-  - name: po-alerts-cap-db
-    type: com.sap.xs.hdi-container
-    parameters:
-      service: hana
-      service-plan: hdi-shared
+  - builder: custom
+    commands:
+    - npm ci
+    - npx cds build --production
