@@ -1,7 +1,7 @@
 const cds = require('@sap/cds')
 
 module.exports = async function () {
-  console.log('AlertsService handlers loaded')
+  console.log('AlertsService handlers loaded....')
 
   const messaging = await cds.connect.to('messaging')
   const { Alerts } = cds.entities('smartsoft.alerts')
