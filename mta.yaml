@@ -49,8 +49,7 @@ modules:
     commands:
     - npm install
     - npm run build:cf
-    supported-platforms: 
-     - html5
+    supported-platforms: []
 resources:
 - name: po-alerts-cap-messaging
   type: org.cloudfoundry.existing-service
@@ -98,6 +97,11 @@ resources:
     service: destination
     service-name: po-alerts-cap-destination-service
     service-plan: lite
+- name: po-alerts-cap-html5-runtime
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-plan: app-runtime
 parameters:
   deploy_mode: html5-repo
   enable-parallel-deployments: true
