@@ -41,7 +41,7 @@ module.exports = cds.service.impl(async function () {
 
   // Function for UI consumption
   this.on('GetPRItems', async (req) => {
-    const pr = String(prNumber || '').trim()
+    const pr = String(req.data.PRNumber || '').trim()
     if (!pr) req.error(400, 'PRNumber is required')
 
     const s4Res = await fetchPRItemsFromS4(pr)

@@ -49,7 +49,8 @@ modules:
     commands:
     - npm install
     - npm run build:cf
-    supported-platforms: []
+    supported-platforms: 
+     - html5
 resources:
 - name: po-alerts-cap-messaging
   type: org.cloudfoundry.existing-service
