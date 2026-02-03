@@ -8,7 +8,7 @@ modules:
   path: gen/srv
   requires:
   - name: po-alerts-cap-messaging
-  - name: po-alerts-cap-auth
+  - name: po-alerts-cap-auth-V2
   - name: po-alerts-cap-db
   provides:
   - name: srv-api
@@ -55,7 +55,7 @@ resources:
   type: org.cloudfoundry.existing-service
   parameters:
     service-name: po_froms/4
-- name: po-alerts-cap-auth
+- name: po-alerts-cap-auth-V2
   type: org.cloudfoundry.managed-service
   parameters:
     config:

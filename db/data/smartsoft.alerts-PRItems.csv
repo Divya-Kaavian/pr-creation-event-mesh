@@ -1,0 +1,10 @@
+PurchaseRequisition,PurchaseRequisitionItem,Material,Plant,Quantity,Unit,ShortText
+10002943,10,TG10,1710,10,PC,"Trad.Good 10,PD,Third Party"
+10002943,20,TG11,1710,20,PC,"Trad.Good 11,PD,Reg.Trading"
+10002943,30,TG12,1710,15,PC,"Trad.Good 12,Reorder Point,Reg.Trad."
+10002944,10,TG13,1710,8,PC,"Trad.Good 13,PD,Third Party"
+10002944,20,TG14,1710,12,PC,"Trad.Good 14,PD,Reg.Trading"
+10002944,30,TG15,1710,18,PC,"Trad.Good 15,Reorder Point,Reg.Trad."
+10002945,10,TG16,1710,25,PC,"Trad.Good 16,PD,Third Party"
+10002945,20,TG17,1710,30,PC,"Trad.Good 17,PD,Reg.Trading"
+10002945,30,TG18,1710,22,PC,"Trad.Good 18,Reorder Point,Reg.Trad."
