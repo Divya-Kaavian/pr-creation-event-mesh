@@ -54,7 +54,9 @@
       },
       "[production]": {
         "auth": "xsuaa"
-      }
+      },
+      "html5-repo": true,
+      "destinations": true
     }
   },
   "workspaces": [
