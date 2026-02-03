@@ -29,6 +29,19 @@
 					"odataVersion": "4.0"
 				}
 			}
+		},
+		"crossNavigation": {
+			"inbounds": {
+				"PurchaseRequicition-Create": {
+					"semanticObject": "PurchaseRequicition",
+					"action": "Create",
+					"title": "{{PurchaseRequicition-Create.flpTitle}}",
+					"signature": {
+						"parameters": {},
+						"additionalParameters": "allowed"
+					}
+				}
+			}
 		}
 	},
 	"sap.ui": {

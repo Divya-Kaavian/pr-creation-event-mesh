@@ -64,7 +64,7 @@ resources:
         - binding-secret
         - x509
       tenant-mode: dedicated
-      xsappname: po-alerts-cap
+      xsappname: po-alerts-cap-V2
     path: ./xs-security.json
     service: xsuaa
     service-plan: application
@@ -83,7 +83,7 @@ resources:
   type: org.cloudfoundry.managed-service
   parameters:
     config:
-      HTML5Runtime_enabled: false
+      HTML5Runtime_enabled: true
       init_data:
         instance:
           destinations:
